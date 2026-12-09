@@ -12,7 +12,7 @@
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.x-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![Spring Data JPA](https://img.shields.io/badge/Spring_Data_JPA-Hibernate-59666C?style=for-the-badge&logo=spring&logoColor=white)](https://spring.io/projects/spring-data-jpa)
 [![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
-[![Maven](https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)](https://maven.apache.org/)
+[![Gradle](https://img.shields.io/badge/Gradle-Build-02303A?style=for-the-badge&logo=gradle&logoColor=white)](https://gradle.org/)
 [![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ_IDEA-IDE-000000?style=for-the-badge&logo=intellij-idea&logoColor=white)](https://www.jetbrains.com/idea/)
 [![Postman](https://img.shields.io/badge/Postman-API_Testing-FF6C37?style=for-the-badge&logo=postman&logoColor=white)](https://www.postman.com/)
 [![Git](https://img.shields.io/badge/Git-Version_Control-F05032?style=for-the-badge&logo=git&logoColor=white)](https://git-scm.com/)
@@ -47,7 +47,8 @@ Backend-AutoFlow/
 │   │   └── resources/
 │   │       └── application.properties   # Configuración de conexión a MySQL
 │   └── test/                            # Pruebas unitarias y de integración
-├── pom.xml                              # Dependencias de Maven
+├── build.gradle                         # Dependencias y configuración de Gradle
+├── settings.gradle                      # Configuración del proyecto Gradle
 └── README.md
 ```
 
@@ -76,7 +77,7 @@ Backend-AutoFlow/
    ```
 
 4. **Ejecutar el servidor:**
-   Abre el proyecto en **IntelliJ IDEA**, espera a que carguen las dependencias de Maven y ejecuta la clase principal (`BackendAutoFlowApplication.java`).
+   Abre el proyecto en **IntelliJ IDEA**, espera a que Gradle sincronice las dependencias y ejecuta la clase principal (`BackendAutoFlowApplication.java`) o corre `./gradlew bootRun` desde la terminal.
 
 ---
 
