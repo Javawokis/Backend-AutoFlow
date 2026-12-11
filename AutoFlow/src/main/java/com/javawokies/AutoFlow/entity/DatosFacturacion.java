@@ -1,6 +1,6 @@
 package com.javawokies.AutoFlow.entity;
 
-import com.javawokies.AutoFlow.model.entity.Usuario;
+import com.javawokies.AutoFlow.entity.Usuario;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
