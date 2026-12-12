@@ -1,7 +1,8 @@
 package com.javawokies.AutoFlow.entity;
 
-import com.javawokies.AutoFlow.model.entity.Comercio;
-import com.javawokies.AutoFlow.model.enums.*;
+import com.javawokies.AutoFlow.enums.EstadoPedido;
+import com.javawokies.AutoFlow.enums.MetodoPago;
+
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 

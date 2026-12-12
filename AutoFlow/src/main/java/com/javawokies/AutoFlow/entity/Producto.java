@@ -1,6 +1,7 @@
 package com.javawokies.AutoFlow.entity;
 
-import com.javawokies.AutoFlow.model.enums.*;
+import com.javawokies.AutoFlow.enums.Periodicidad;
+import com.javawokies.AutoFlow.enums.TipoProducto;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 

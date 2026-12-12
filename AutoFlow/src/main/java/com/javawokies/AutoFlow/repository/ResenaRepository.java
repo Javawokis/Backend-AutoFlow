@@ -8,6 +8,6 @@ import java.util.List;
 
 @Repository
 public interface ResenaRepository extends JpaRepository<Resena, Long> {
-    List<Resena> findByVisibleTrueByFechaDesc(); // Mostrar en el sitio
+    List<Resena> findByVisibleTrueOrderByFechaDesc(); // Mostrar en el sitio
     List<Resena> findByUsuarioId(Long usuarioId);
 }

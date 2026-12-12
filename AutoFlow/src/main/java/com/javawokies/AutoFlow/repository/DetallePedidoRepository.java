@@ -5,9 +5,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
-public interface DetallePedidoRepositoriy  extends JpaRepository<DetallePedido, Long> {
+public interface DetallePedidoRepository extends JpaRepository<DetallePedido, Long> {
     List<DetallePedido> findByPedidoId(Long pedidoId);
-    boolean existsByPedidoPedidoIdAndProductoId(Long pedidoId, Long productoId); // detalle_pedido_producto
+    Optional<DetallePedido> findByPedidoIdAndProductoId(Long pedidoId, Long productoId);
+    boolean existsByPedidoIdAndProductoId(Long pedidoId, Long productoId); //Detalle-pedido-producto
 }
