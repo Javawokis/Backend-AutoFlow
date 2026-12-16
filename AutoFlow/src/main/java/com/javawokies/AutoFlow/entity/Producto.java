@@ -10,18 +10,42 @@ import java.time.LocalDateTime;
 @Entity @Table(name="producto")
 public class Producto {
  @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
- @Column(name="codigo",length=10,nullable=false,unique=true) private String codigo;
- @Enumerated(EnumType.STRING) @Column(name="tipo",nullable=false) private TipoProducto tipo;
- @Column(name="nombre",length=80,nullable=false,unique=true) private String nombre;
- @Column(name="descripcion",length=255,nullable=false) private String descripcion;
- @Column(name="precio",precision=10,scale=2,nullable=false) private BigDecimal precio;
- @Column(name="moneda",length=3,nullable=false) private String moneda="MXN";
- @Enumerated(EnumType.STRING) @Column(name="periodicidad",nullable=false) private Periodicidad periodicidad=Periodicidad.MENSUAL;
- @Column(name="icono",length=50) private String icono;
- @Column(name="destacado",nullable=false) private Boolean destacado=false;
- @Column(name="etiqueta",length=40) private String etiqueta;
- @Column(name="activo",nullable=false) private Boolean activo=true;
- @CreationTimestamp @Column(name="fecha_creacion",nullable=false,updatable=false) private LocalDateTime fechaCreacion;
+ @Column(name="codigo",length=10,nullable=false,unique=true)
+ private String codigo;
+
+ @Enumerated(EnumType.STRING) @Column(name="tipo",nullable=false)
+ private TipoProducto tipo;
+
+ @Column(name="nombre",length=80,nullable=false,unique=true)
+ private String nombre;
+
+ @Column(name="descripcion",length=255,nullable=false)
+ private String descripcion;
+
+ @Column(name="precio",precision=10,scale=2,nullable=false)
+ private BigDecimal precio;
+
+ @Column(name="moneda",length=3,nullable=false)
+ private String moneda="MXN";
+
+ @Enumerated(EnumType.STRING) @Column(name="periodicidad",nullable=false)
+ private Periodicidad periodicidad=Periodicidad.MENSUAL;
+
+ @Column(name="icono",length=50)
+ private String icono;
+
+ @Column(name="destacado",nullable=false)
+ private Boolean destacado=false;
+
+ @Column(name="etiqueta",length=40)
+ private String etiqueta;
+
+ @Column(name="activo",nullable=false)
+ private Boolean activo=true;
+
+ @CreationTimestamp @Column(name="fecha_creacion",nullable=false,updatable=false)
+ private LocalDateTime fechaCreacion;
+
  public Producto() {}
  public Long getId(){return id;} public void setId(Long v){id=v;}
  public String getCodigo(){return codigo;} public void setCodigo(String v){codigo=v;}
