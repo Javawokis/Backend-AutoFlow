@@ -1,6 +1,7 @@
 -- Esquema de AutoFlow (7 tablas; el carrito vive en localStorage). Spring lo ejecuta al arrancar; usa IF NOT EXISTS
 -- para no borrar datos. Para empezar desde cero, ejecuta database/autoflow.sql en Workbench.
 
+<<<<<<< HEAD
 CREATE TABLE IF NOT EXISTS usuario (
     id               BIGINT AUTO_INCREMENT PRIMARY KEY,
     nombre_completo  VARCHAR(120) NOT NULL,
@@ -12,3 +13,5 @@ CREATE TABLE IF NOT EXISTS usuario (
     fecha_registro   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+=======
+>>>>>>> develop
