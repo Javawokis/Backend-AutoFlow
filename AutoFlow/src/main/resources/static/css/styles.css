@@ -1,0 +1,936 @@
+/*Inicio de sección de Kevin */
+
+/* color morado en la frase superior */
+.text-purple-brand {
+    color: #6f42c1;
+    letter-spacing: 0.12rem; /* Mantiene el espaciado */
+}
+
+/* 2. Color morado en los iconos (Compatible con FontAwesome JS) */
+.feature-icon svg, 
+.feature-icon i {
+    color: #6f42c1;
+    fill: #6f42c1; /* Asegura el color si el navegador lo interpreta como vector SVG */
+}
+/*Final de sección de Kevin */
+
+:root {
+    --bg: #f9fafc;
+    --card: #ffffff;
+    --border: #e6e8ef;
+    --text: #1c1b29;
+    --muted: #6b7084;
+    --primary: #7c4dff;
+    --icon-bg: #f0eafe;
+    --banner: #efe8ff;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+.section {
+    max-width: 1000px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+}
+
+/* Encabezado */
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin: 0 0 12px;
+}
+
+.titulo {
+    font-size: 28px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.lead-text {
+    max-width: 240px;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* Tarjetas */
+.card-rol {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 16px 18px;
+}
+
+.fotodeperfil {
+    src: url('../assets/images/roble.jpg');
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 16px;
+}
+
+.icono {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--icon-bg);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.card-rol h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+.card-rol p {
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0 0 12px;
+}
+
+.tag {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* Banner */
+.banner {
+    background: var(--banner);
+    border-radius: 16px;
+    padding: 22px 18px;
+}
+
+.banner h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+
+.banner span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.btn-conversemos {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+}
+
+.btn-conversemos:hover {
+    background: #6a3df0;
+    color: #fff;
+}
+
+@media (max-width: 520px) {
+    .lead-text { max-width: none; }
+}
+
+/* ===== Inicio sección Intro, Misión y Visión by Roble===== */
+.af-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--icon-bg);
+    color: var(--primary);
+    border: 1px solid #e4d6fb;
+    border-radius: 50rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.af-titulo {
+    color: var(--text);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.af-lead {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    max-width: 34rem;
+}
+
+.af-nota {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* Imagen con leyenda */
+.af-imagen {
+    border-radius: 1.25rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, #d9c9f7, #efe7ff);
+}
+
+.af-imagen img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.af-imagen-leyenda {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--banner);
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+}
+
+/* Tarjetas misión / visión */
+.af-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    height: 100%;
+}
+
+.af-card-etiqueta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.af-card-icono {
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--icon-bg);
+    font-size: 0.7rem;
+}
+
+.af-card h2 {
+    color: var(--text);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+}
+
+.af-card p {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Animación de entrada de las tarjetas */
+.af-oculto {
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.af-visible {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .af-oculto { opacity: 1; transform: none; }
+    .af-visible { transition: none; }
+}
+/* ===== Fin sección Intro, Misión y Visión by Roble===== */
+
+
+/* Inicio navbar */
+/* ===== Navbar ===== */
+.navbar-af {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+}
+
+.brand-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+}
+
+.brand-text {
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text);
+}
+
+.navbar-af .nav-link {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.navbar-af .nav-link:hover {
+    color: var(--primary);
+}
+
+.navbar-af .nav-link.active {
+    background: var(--banner);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.navbar-af .navbar-toggler {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+}
+
+.navbar-af .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.2);
+}
+
+/* Botones de la derecha */
+.btn-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-nav:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-carrito {
+    font-weight: 500;
+}
+
+.badge-carrito {
+    background: var(--banner);
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+
+
+.card-custom {
+      border-radius: 24px;
+      border: none;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+    .form-control, .form-select {
+      border-radius: 12px;
+      padding: 12px 16px;
+      border-color: #e2e8f0;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 0.25rem rgba(139, 92, 246, 0.25);
+    }
+    .input-group-text {
+      border-top-left-radius: 12px;
+      border-bottom-left-radius: 12px;
+      border-color: #e2e8f0;
+      background-color: #fff;
+    }
+    .input-group .form-control {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+    .btn-purple {
+      background-color: #8b5cf6;
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px;
+      font-weight: 600;
+      border: none;
+    }
+    .btn-purple:hover {
+      background-color: #7c3aed;
+      color: #fff;
+    }
+/* Refactor nav y footer */
+.footer-titulo {
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.footer-legal {
+    font-size: 0.75rem;
+}
+
+/* Inicio Estilos sección productos*/
+
+:root {
+    --af-bg: #FAFAFC;
+    --af-purple: #7C3AED;
+    --af-purple-hover: #6D28D9;
+    --af-purple-light: #F3E8FF;
+    --af-purple-soft: #EDE9FE;
+    --af-text-dark: #111827;
+    --af-text-muted: #6B7280;
+    --af-border: #E5E7EB;
+    --af-green: #10B981;
+  }
+  
+  body {
+    background-color: var(--af-bg);
+    color: var(--af-text-dark);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  
+  /* Badge superior */
+  .badge-autoflow {
+    background-color: var(--af-purple-soft);
+    color: var(--af-purple);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  
+  /* Pestañas de filtrado */
+  .filter-pills {
+    background-color: #F3F4F6;
+    padding: 0.35rem;
+    border-radius: 999px;
+    display: inline-flex;
+    gap: 0.25rem;
+  }
+  
+  .filter-btn {
+    border: none;
+    background: transparent;
+    color: var(--af-text-muted);
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  
+  .filter-btn .count {
+    font-size: 0.75rem;
+    opacity: 0.75;
+  }
+  
+  .filter-btn.active {
+    background-color: #FFFFFF;
+    color: var(--af-purple);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+  
+  /* Tarjetas de Planes y Módulos */
+  .plan-card {
+    background: #FFFFFF;
+    border: 1px solid var(--af-border);
+    border-radius: 20px;
+    padding: 1.75rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  }
+  
+  .plan-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(124, 58, 237, 0.08);
+  }
+  
+  /* Tarjeta destacada (Plan Crecimiento) */
+  .plan-card.featured {
+    border: 2px solid var(--af-purple);
+    box-shadow: 0 10px 28px rgba(124, 58, 237, 0.1);
+  }
+  
+  .plan-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: var(--af-purple-soft);
+    color: var(--af-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+  
+  .plan-tag {
+    background-color: #F3F4F6;
+    color: var(--af-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+  }
+  
+  .plan-tag.recommended {
+    background-color: var(--af-purple-soft);
+    color: var(--af-purple);
+  }
+  
+  .plan-price {
+    font-size: 2.35rem;
+    font-weight: 800;
+    color: var(--af-text-dark);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  
+  .plan-currency {
+    font-size: 0.85rem;
+    color: var(--af-text-muted);
+    font-weight: 500;
+  }
+  
+  .feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 1.75rem 0;
+  }
+  
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.9rem;
+    color: #374151;
+    margin-bottom: 0.75rem;
+  }
+  
+  .feature-list li i {
+    color: var(--af-green);
+    font-size: 1rem;
+    margin-top: 0.1rem;
+  }
+  
+  /* Botones de carrito */
+  .btn-af-outline {
+    width: 100%;
+    background-color: #FFFFFF;
+    border: 1px solid var(--af-border);
+    color: var(--af-text-dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-af-outline:hover {
+    border-color: var(--af-purple);
+    color: var(--af-purple);
+    background-color: #FAF5FF;
+  }
+  
+  .btn-af-primary {
+    width: 100%;
+    background-color: var(--af-purple);
+    border: 1px solid var(--af-purple);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-af-primary:hover {
+    background-color: var(--af-purple-hover);
+    border-color: var(--af-purple-hover);
+    color: #FFFFFF;
+  }
+  
+  /* Banner inferior de contacto */
+  .cta-banner {
+    background-color: #EFE9FE;
+    border-radius: 18px;
+    padding: 1.5rem 2rem;
+  }
+  
+  .btn-cta-white {
+    background-color: #FFFFFF;
+    color: var(--af-text-dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.7rem 1.25rem;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-cta-white:hover {
+    color: var(--af-purple);
+    transform: translateY(-1px);
+  }
+
+/* Fin Estilos sección productos*/
+
+/* ===== Inicio sección Registro de Usuario by Roble===== */
+
+/* Fondo de pantalla: degradado colores lila, blanco y celeste */
+.registro-page {
+    min-width: 100vh;
+    background: linear-gradient(120deg, #f6f2ff 0%, #f8f8fc 50%, #eef9fb 100%);
+}
+
+/*Tarjeta del Formulario: se agrega un borde al .card-custom */
+.registro-card {
+    border: 1px solid var(--border);
+}
+
+/* Campo de contraseña: candado + input + ojo se ven como una sola caja con borde.
+   Se limita a .registro-page para no afectar otros .input-group del proyecto. */
+.registro-page .input-group-text {
+    border-right: 0;
+    padding-right: 0;
+    color: var(--muted);
+}
+
+.registro-page .input-group .form-control {
+    border-left: 0;
+    border-right: 0;
+    padding-left: 12px;
+}
+
+.registro-page .input-group .form-control:focus {
+    box-shadow: none;
+}
+
+/* Al enfocar cualquier parte del grupo, resalta morado todo el grupo */
+.registro-page .input-group:focus-within {
+    border-radius: 12px;
+    box-shadow: 0 0 0 0.25rem rgba(139, 92, 246, 0.25);
+}
+
+.registro-page .input-group:focus-within .input-group-text,
+.registro-page .input-group:focus-within .form-control,
+.registro-page .input-group:focus-within .btn-ojo {
+    border-color: #8b5cf6;
+}
+
+/* Estado de error (el JS agrega la clase "is-invalid" al input): el grupo completo se pinta de rojo */
+.registro-page .input-group:has(.is-invalid) .input-group-text,
+.registro-page .input-group:has(.is-invalid) .btn-ojo {
+    border-color: #dc3545;
+}
+
+/* Botón del ojo (mostrar/ocultar contraseña) */
+.btn-ojo {
+    background-color: #fff;
+    border: 1px solid #e2e8f0;
+    border-left: 0;
+    border-radius: 0 12px 12px 0;
+    padding: 0 16px;
+    color: var(--muted);
+}
+
+.btn-ojo:hover {
+    background-color: #fff;
+    color: var(--primary);
+}
+
+/* Enlace morado */
+.link-af {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link-af:hover {
+    text-decoration: underline;
+}
+
+/* ===== Fin sección Registro de Usuario by Roble===== */
+/* Inicio de estilos sección Login */
+.login-bg {
+  background: linear-gradient(180deg, #f5f3ff 0%, #f9fafc 65%, #ffffff 100%);
+}
+
+.login-card {
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(124, 77, 255, 0.08);
+}
+
+.login-store-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: #f0eafe;
+  color: #7c4dff;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+}
+
+.login-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: #7c4dff;
+}
+
+.login-title {
+  color: #1c1b29;
+  letter-spacing: -0.02em;
+}
+
+.login-label {
+  color: #1c1b29;
+}
+
+.login-input-addon {
+  background-color: #ffffff;
+  border-color: #e2e8f0;
+  border-right: none;
+  border-radius: 12px 0 0 12px;
+  color: #9ca3af;
+}
+
+.login-input {
+  border-color: #e2e8f0;
+  border-left: none;
+  border-radius: 0 12px 12px 0;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.login-password-input {
+  border-right: none;
+  border-radius: 0;
+}
+
+.login-toggle-pass {
+  border: 1px solid #e2e8f0;
+  border-left: none;
+  border-radius: 0 12px 12px 0;
+  background-color: #ffffff;
+  color: #9ca3af;
+}
+
+.login-toggle-pass:hover,
+.login-toggle-pass:focus {
+  color: #7c4dff;
+  background-color: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.login-input:focus {
+  border-color: #7c4dff;
+  box-shadow: none;
+}
+
+.login-input:focus + .login-toggle-pass,
+.input-group:focus-within .login-input-addon,
+.input-group:focus-within .login-input,
+.input-group:focus-within .login-toggle-pass {
+  border-color: #7c4dff;
+}
+
+.input-group:focus-within {
+  border-radius: 12px;
+  box-shadow: 0 0 0 0.2rem rgba(124, 77, 255, 0.18);
+}
+
+.login-link {
+  color: #7c4dff;
+}
+
+.login-link:hover {
+  color: #6a3df0;
+}
+
+.login-btn-submit {
+  background-color: #7c4dff;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.login-btn-submit:hover {
+  background-color: #6a3df0;
+  color: #ffffff;
+}
+
+.login-btn-submit:active {
+  transform: scale(0.99);
+}
+
+/* Fin de estilos sección Login */
+
+/* INICIO ESTILO INDEX */
+
+
+:root {
+  --bs-primary: #7c4dff;
+  --bs-primary-rgb: 124, 77, 255;
+  --af-purple-hover: #6534f5;
+  --af-purple-soft: #f2edff;
+  --af-dark-banner: #1d1238;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: #181326;
+}
+
+/* Sobrescribir color primario de Bootstrap al morado de AutoFlow */
+.btn-primary {
+  --bs-btn-bg: #7c4dff;
+  --bs-btn-border-color: #7c4dff;
+  --bs-btn-hover-bg: #6534f5;
+  --bs-btn-hover-border-color: #6534f5;
+  --bs-btn-active-bg: #5828e0;
+  --bs-btn-active-border-color: #5828e0;
+}
+
+.bg-purple-soft { background-color: #f2edff !important; }
+.bg-chat-wrapper { background-color: #efe9fe !important; }
+.bg-chat-bot { background-color: #e7f8eb !important; }
+.bg-dark-banner { background-color: var(--af-dark-banner) !important; }
+.text-purple { color: #7c4dff !important; }
+
+/* Quitar fondo azul, bordes de enfoque y flecha por defecto de Bootstrap */
+#faqAutoFlow .accordion-item {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid #eceaf3;
+}
+
+#faqAutoFlow .accordion-button {
+  background-color: transparent !important;
+  color: #181326 !important;
+  box-shadow: none !important;
+  padding-top: 1.5rem;
+  padding-bottom: 0.75rem;
+}
+
+/* Reemplazar la flecha de Bootstrap por los iconos morados "-" y "+" */
+#faqAutoFlow .accordion-button::after {
+  background-image: none !important;
+  font-family: "bootstrap-icons";
+  content: "\F2EA"; /* Icono "-" (bi-dash) cuando está abierto */
+  color: #7c4dff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  width: auto;
+  height: auto;
+  transform: none !important;
+}
+
+#faqAutoFlow .accordion-button.collapsed::after {
+  content: "\F4FE"; /* Icono "+" (bi-plus) cuando está cerrado */
+}
+
+.card-equipo {
+    border: 1px solid #e9e6f0;
+    border-radius: 16px;
+    background-color: #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-equipo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(25, 21, 43, 0.08);
+}
+
+.fotoContacto {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 50%;
+    border: 3px solid #f1eaff; /* Aro morado suave alrededor de la foto */
+    display: inline-block;
+}
+
+.cardNombre {
+    color: #19152b;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+/* Etiqueta tipo píldora para el rol */
+.badge-rol {
+    display: inline-block;
+    background-color: #f1eaff;
+    color: #8655f7;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.cardTexto {
+    color: #817d96;
+    font-size: 0.875rem;
+}
