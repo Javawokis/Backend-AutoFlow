@@ -1,4 +1,4 @@
--- Esquema de Autoflow (6 tablas; el carrito vive en local stoage) Spring lo ejecuta al arrancar; usa IF NOT EXISTS
+-- Esquema de Autoflow (7 tablas; el carrito vive en local stoage) Spring lo ejecuta al arrancar; usa IF NOT EXISTS
 -- para no borrar datos. Para empezar desde cero, ejecuta database/autoflow.sql en Workbench.
 
 CREATE TABLE IF NOT EXISTS usuario (
@@ -69,4 +69,15 @@ CREATE TABLE IF NOT EXISTS detalle_pedido (
     FOREIGN KEY (pedido_id)   REFERENCES pedido(id) ON DELETE CASCADE,
     FOREIGN KEY (producto_id) REFERENCES producto(id),
     UNIQUE (pedido_id, producto_id)
+);
+
+CREATE TABLE IF NOT EXISTS mensaje_contacto (
+    id               BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre           VARCHAR(120)  NOT NULL,
+    email            VARCHAR(150)  NOT NULL,
+    nombre_comercio  VARCHAR(120),
+    motivo           ENUM('PLANES','SOPORTE','VENTAS','OTRO') NOT NULL,
+    mensaje          VARCHAR(1000) NOT NULL,
+    atendido         BOOLEAN       NOT NULL DEFAULT FALSE,
+    fecha            DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
