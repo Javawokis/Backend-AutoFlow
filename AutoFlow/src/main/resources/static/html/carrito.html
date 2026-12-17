@@ -20,13 +20,13 @@
 
 <body>
     <!-- Navbar -->
-    <div data-include="../components/header.html"></div>
+    <div data-include="/components/header.html"></div>
 
     <main class="container py-4">
 
         <!-- Encabezado -->
         <header class="mb-4">
-            <a href="productos.html" class="back-link">
+            <a href="/html/productos.html" class="back-link">
                 <i class="bi bi-chevron-left"></i> Volver a Productos
             </a>
 
@@ -88,66 +88,30 @@
 
                             <small class="security-message mt-3 d-block">
                                 <i class="bi bi-shield-check"></i>
-                                Tus soluciones se activan en línea. No requiere envío físico.
+                                Este checkout es demostrativo; no se procesan pagos reales.
                             </small>
                         </form>
 
                     </div>
                 </section>
 
-                <!-- MÉTODO DE PAGO -->
+                <!-- MÉTODO DE PAGO SIMULADO -->
                 <section class="card checkout-card">
                     <div class="card-body p-4">
-
-                        <h2 class="section-title mb-4">
+                        <h2 class="section-title mb-3">
                             <span class="number">2</span>
-                            Método de pago
+                            Simulación de pago
                         </h2>
-
-                        <!-- Opciones de pago -->
-                        <div class="payment-options mb-4">
-                            <button type="button" class="payment-option active" data-method="card">
-                                Tarjeta de crédito / débito
-                            </button>
-
-                            <button type="button" class="payment-option" data-method="paypal">
-                                PayPal
-                            </button>
-
-                            <button type="button" class="payment-option" data-method="transfer">
-                                Transferencia
-                            </button>
+                        <p class="text-muted small">Selecciona una opción de demostración. No se solicitarán datos bancarios y no se realizará ningún cobro.</p>
+                        <div class="payment-options mb-3">
+                            <button type="button" class="payment-option active" data-method="card">Tarjeta (simulación)</button>
+                            <button type="button" class="payment-option" data-method="paypal">PayPal (simulación)</button>
+                            <button type="button" class="payment-option" data-method="transfer">Transferencia (simulación)</button>
                         </div>
-
-                        <form id="payment-form">
-                            <div class="mb-3">
-                                <label class="form-label">Nombre del titular</label>
-                                <input type="text" class="form-control" placeholder="Como aparece en tu tarjeta">
-                            </div>
-
-                            <div class="mb-3">
-                                <label class="form-label">Número de tarjeta</label>
-                                <input type="text" class="form-control" placeholder="0000 0000 0000 0000">
-                            </div>
-
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <label class="form-label">Fecha de vencimiento</label>
-                                    <input type="text" class="form-control" placeholder="MM/AA">
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label class="form-label">CVV</label>
-                                    <input type="password" class="form-control" placeholder="123">
-                                </div>
-                            </div>
-
-                            <small class="security-message mt-3 d-block">
-                                <i class="bi bi-shield-check"></i>
-                                Tus datos de pago se transmiten de forma cifrada.
-                            </small>
-                        </form>
-
+                        <div class="alert alert-info mb-0" role="note">
+                            <i class="bi bi-info-circle me-1"></i>
+                            AutoFlow registrará un pedido de demostración en el historial. Esto no equivale a una venta cobrada ni activa un servicio real.
+                        </div>
                     </div>
                 </section>
 
@@ -216,18 +180,18 @@
                         <!-- SEGURIDAD -->
                         <div class="secure-payment my-3">
                             <i class="bi bi-shield-lock"></i>
-                            Pago 100% Seguro
+                            Pago simulado · Sin cobros
                         </div>
 
                         <!-- BOTÓN -->
                         <button type="button" id="confirm-pay-btn" class="btn btn-pay w-100">
-                            Confirmar y Pagar
+                            Registrar pedido de demostración
                             <i class="bi bi-arrow-right"></i>
                         </button>
 
                         <small class="terms-text d-block mt-3">
-                            Al confirmar, aceptas los Términos de servicio
-                            y el Aviso de privacidad de AutoFlow.
+                            Al continuar, aceptas los <a href="/html/terminos.html">Términos de servicio</a>
+                            y el <a href="/html/privacidad.html">Aviso de privacidad</a> de AutoFlow.
                         </small>
 
                     </div>
@@ -238,7 +202,7 @@
 
     </main>
 
-    <div data-include="../components/footer.html"></div><!-- Inicia Footer -->
+    <div data-include="/components/footer.html"></div><!-- Inicia Footer -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://kit.fontawesome.com/7eb6f35784.js" crossorigin="anonymous"></script>

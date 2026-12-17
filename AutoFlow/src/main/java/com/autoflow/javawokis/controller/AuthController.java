@@ -5,6 +5,7 @@ import com.autoflow.javawokis.dto.RegistroRequest;
 import com.autoflow.javawokis.dto.UsuarioResponse;
 import com.autoflow.javawokis.security.UsuarioPrincipal;
 import com.autoflow.javawokis.service.AuthService;
+import com.autoflow.javawokis.service.CarritoService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
@@ -28,6 +29,7 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final AuthService authService;
+    private final CarritoService carritoService;
     private final SecurityContextRepository securityContextRepository;
     private final SecurityContextHolderStrategy contextHolder = SecurityContextHolder.getContextHolderStrategy();
 
@@ -39,12 +41,13 @@ public class AuthController {
 
     /**
      * Valida credenciales, crea la sesión y Tomcat manda la cookie JSESSIONID.
+     * Si el visitante ya tenía un carrito, se pasa a su cuenta.
      */
     @PostMapping("/login")
     public UsuarioResponse login(@Valid @RequestBody LoginRequest req,
                                  HttpServletRequest request, HttpServletResponse response) {
-        // Asegura que exista una sesión antes de cambiar su id.
-        request.getSession(true);
+        // Id de la sesión de visitante: con él se encuentra su carrito antes de cambiarlo.
+        String sessionIdAnterior = request.getSession(true).getId();
         Authentication auth = authService.autenticar(req);
 
         // Nuevo id de sesión al iniciar sesión (evita fijación de sesión).
@@ -55,6 +58,7 @@ public class AuthController {
         securityContextRepository.saveContext(context, request, response);
 
         UsuarioPrincipal principal = (UsuarioPrincipal) auth.getPrincipal();
+        carritoService.vincularSesion(principal.getId(), sessionIdAnterior);
         return authService.obtenerUsuario(principal.getId());
     }
 
