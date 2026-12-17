@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: io.micrometer:micrometer-observation:1.17.3" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="io.micrometer" artifactId="micrometer-observation" version="1.17.3" baseVersion="1.17.3" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/io.micrometer/micrometer-observation/1.17.3/1288fa58154231ccbcdb804c19a36145f985c4d4/micrometer-observation-1.17.3.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/io.micrometer/micrometer-observation/1.17.3/e239f4c1f782eeee48e42d40bb884415f6238e47/micrometer-observation-1.17.3-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/io.micrometer/micrometer-observation/1.17.3/c3a9fc573cca98252a08be60ca2e830e7ef61632/micrometer-observation-1.17.3-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

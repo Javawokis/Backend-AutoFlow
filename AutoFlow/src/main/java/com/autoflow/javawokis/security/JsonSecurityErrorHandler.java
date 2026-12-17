@@ -36,7 +36,10 @@ public class JsonSecurityErrorHandler implements AuthenticationEntryPoint, Acces
         if (esApi(request)) {
             escribir(response, request, HttpStatus.UNAUTHORIZED, "Debes iniciar sesión");
         } else {
-            response.sendRedirect(request.getContextPath() + LOGIN_PAGE);
+            // Al terminar el login, regresa a la página protegida que se pidió.
+            String volver = request.getRequestURI().endsWith("/mis-pedidos.html") ? "?volver=pedidos"
+                    : request.getRequestURI().endsWith("/administracion-productos.html") ? "?volver=admin" : "";
+            response.sendRedirect(request.getContextPath() + LOGIN_PAGE + volver);
         }
     }
 
@@ -54,8 +57,9 @@ public class JsonSecurityErrorHandler implements AuthenticationEntryPoint, Acces
         return request.getRequestURI().startsWith(request.getContextPath() + "/api/");
     }
 
-    private void escribir(HttpServletResponse response, HttpServletRequest request,
-                          HttpStatus status, String mensaje) throws IOException {
+    /** Escribe el error con el formato único de la API (ErrorResponse). También lo usa UsuarioActivoFilter. */
+    void escribir(HttpServletResponse response, HttpServletRequest request,
+                  HttpStatus status, String mensaje) throws IOException {
         response.setStatus(status.value());
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());

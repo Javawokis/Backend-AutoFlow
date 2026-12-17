@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: org.springframework:spring-expression:7.0.11" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.springframework" artifactId="spring-expression" version="7.0.11" baseVersion="7.0.11" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.springframework/spring-expression/7.0.11/4030c110254cbe415bf6093e5275b9691d09e9b/spring-expression-7.0.11.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.springframework/spring-expression/7.0.11/3017112e4971d64f67cad0026b2e707e065c494e/spring-expression-7.0.11-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.springframework/spring-expression/7.0.11/4d9bc3bf2e7c56e121d5fb20028363f4a0ae2fac/spring-expression-7.0.11-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

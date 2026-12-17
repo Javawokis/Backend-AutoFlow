@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: org.springframework:spring-test:7.0.11" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.springframework" artifactId="spring-test" version="7.0.11" baseVersion="7.0.11" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.springframework/spring-test/7.0.11/ac859eddf7bbb7c69e7da3fce2553befa863f354/spring-test-7.0.11.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.springframework/spring-test/7.0.11/beb19d4fb33cb8254a430a081311872a8b175e0d/spring-test-7.0.11-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.springframework/spring-test/7.0.11/63e3771a96816f4d99d9cccae93fa99fbcbd7dc4/spring-test-7.0.11-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

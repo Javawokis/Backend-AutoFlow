@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: tools.jackson.core:jackson-core:3.1.8" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="tools.jackson.core" artifactId="jackson-core" version="3.1.8" baseVersion="3.1.8" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/tools.jackson.core/jackson-core/3.1.8/7d15ed4f722805d4d1413b9537b2f86ab76178a9/jackson-core-3.1.8.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/tools.jackson.core/jackson-core/3.1.8/60f62c0d2f8f5cd16102b30e6444e3f41c9573cd/jackson-core-3.1.8-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/tools.jackson.core/jackson-core/3.1.8/6fa598ae1bf1571b048289465dc4e6b78056e47/jackson-core-3.1.8-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

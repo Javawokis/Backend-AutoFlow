@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="Gradle: org.aspectj:aspectjweaver:1.9.27" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.aspectj" artifactId="aspectjweaver" version="1.9.27" baseVersion="1.9.27" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.aspectj/aspectjweaver/1.9.27/e137a6066a87eb5841112c5264329ff001011c42/aspectjweaver-1.9.27.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.aspectj/aspectjweaver/1.9.27/79e183f0ad56b2ac0bce285920d888a56d6f4340/aspectjweaver-1.9.27-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

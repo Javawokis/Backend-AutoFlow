@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="Gradle: org.hibernate.models:hibernate-models:1.1.2" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.hibernate.models" artifactId="hibernate-models" version="1.1.2" baseVersion="1.1.2" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.hibernate.models/hibernate-models/1.1.2/18a67ce600ace529fc1b08cd88bda38667bffeb8/hibernate-models-1.1.2.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.hibernate.models/hibernate-models/1.1.2/99409b2675be040b6f1cf1509d1debccff23ffa1/hibernate-models-1.1.2-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

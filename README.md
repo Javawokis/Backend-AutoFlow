@@ -1,97 +1,146 @@
-<div align="center">
+# AutoFlow · Spring Boot (backend + front)
 
-# ⚙️ AutoFlow — Backend API
+Tienda AutoFlow: planes y módulos de automatización por WhatsApp para PyMEs, de un solo vendedor.
+Versión final del 17 de diciembre de 2026: parte del backend del equipo, integra las mejoras de la
+versión preliminar de Marco y la página Nosotros restaurada por Kevin.
 
-**Plataforma web B2B y marketplace de servicios de automatización para WhatsApp Business**
+- Java 17 · Spring Boot 4.1.3 · Gradle (Groovy) · MySQL 8
+- Grupo `com.autoflow`, artifact `javawokis`, paquete base `com.autoflow.javawokis`
+- Login con sesión y cookie `JSESSIONID` (sin JWT, sin OAuth). **CSRF desactivado** por decisión del equipo.
+- El front se sirve desde `src/main/resources/static` en el mismo origen (`http://localhost:8080`).
+- **Todo se guarda en MySQL, incluido el carrito.** El front no usa `localStorage` ni `sessionStorage`.
+- La compra es una **simulación**: los pedidos quedan con estado `SIMULADO` y no se cobra nada.
 
-*Proyecto integrador desarrollado en **Generation México (Cohorte 74)** por el equipo **Javawokis***
+## Requisitos
 
-<br>
+- JDK 17 y MySQL 8.
+- Internet la primera vez que se ejecute Gradle Wrapper (descarga Gradle 9.9.4).
 
-[![Java](https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.java.com/)
-[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.x-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
-[![Spring Data JPA](https://img.shields.io/badge/Spring_Data_JPA-Hibernate-59666C?style=for-the-badge&logo=spring&logoColor=white)](https://spring.io/projects/spring-data-jpa)
-[![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
-[![Gradle](https://img.shields.io/badge/Gradle-Build-02303A?style=for-the-badge&logo=gradle&logoColor=white)](https://gradle.org/)
-[![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ_IDEA-IDE-000000?style=for-the-badge&logo=intellij-idea&logoColor=white)](https://www.jetbrains.com/idea/)
-[![Postman](https://img.shields.io/badge/Postman-API_Testing-FF6C37?style=for-the-badge&logo=postman&logoColor=white)](https://www.postman.com/)
-[![Git](https://img.shields.io/badge/Git-Version_Control-F05032?style=for-the-badge&logo=git&logoColor=white)](https://git-scm.com/)
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Javawokis)
+## Cómo correrlo
 
-<br>
+1. Tener MySQL 8 encendido. La base `autoflow` se crea sola al arrancar.
+2. Configurar las credenciales con variables de entorno. **Nunca escribas la contraseña real en
+   `application.properties`**: ese archivo se sube a GitHub. Si no las defines, usa `root` / `root`.
+   ```bash
+   export DB_USER=root
+   export DB_PASSWORD=tu_contraseña        # Windows (PowerShell): $env:DB_PASSWORD="tu_contraseña"
+   ```
+   También se pueden cambiar `DB_HOST`, `DB_PORT` y `DB_NAME`.
+3. Arrancar:
+   ```bash
+   ./gradlew bootRun        # Windows: gradlew.bat bootRun
+   ```
+4. Abrir http://localhost:8080
 
-🔗 **[Repositorio Principal / Frontend: Javawokis/AutoFlow](https://github.com/Javawokis/AutoFlow)**
+Usuario administrador inicial: `admin@autoflow.mx` / `Admin123!` (cámbienlo antes de publicar).
+`data.sql` lo inserta con `INSERT IGNORE`: no sobrescribe una cuenta que ya exista.
 
-</div>
+Cuenta de cliente para la demostración: `cliente.demo@autoflow.mx` / `Demo1234!`, con 3 pedidos de ejemplo (estado `SIMULADO`, total $5,038.23) para que el panel de administración tenga datos. Antes de un uso real, borren esos pedidos y desactiven la cuenta.
 
----
+En IntelliJ hay que instalar el plugin de Lombok y activar *Annotation Processing*.
 
-## 🎯 Objetivo del Proyecto
+### Sesión y HTTPS
 
-Construir una API REST con **Spring Boot** y **Spring Data JPA** conectada a una base de datos relacional en **MySQL**, permitiendo administrar las entidades principales de **AutoFlow** (usuarios, productos y/o servicios) mediante operaciones **CRUD** de forma escalable, ordenada y lista para integrarse con el frontend.
+- La sesión vive en el servidor; la cookie `JSESSIONID` es `HttpOnly` y `SameSite=Lax`, y caduca tras 30 minutos sin uso.
+- El logout (`POST /api/auth/logout`) invalida la sesión y borra la cookie.
+- Si el administrador desactiva una cuenta, su sesión se cierra en la siguiente petición.
+- Si la app se publica con HTTPS, definir `SESSION_COOKIE_SECURE=true`. En local (HTTP) se queda en `false`.
 
----
+## Base de datos (9 tablas)
 
-## 📁 Estructura del Proyecto
+`usuario`, `producto`, `producto_caracteristica`, `cupon`, `pedido`, `detalle_pedido`,
+`mensaje_contacto`, `carrito` y `detalle_carrito`.
 
-```text
-Backend-AutoFlow/
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── org/generation/autoflow/
-│   │   │       ├── controller/          # Controladores REST (Endpoints)
-│   │   │       ├── model/               # Entidades JPA (Usuario, Producto, Servicio)
-│   │   │       ├── repository/          # Interfaces JpaRepository y operaciones CRUD
-│   │   │       └── service/             # Lógica de negocio
-│   │   └── resources/
-│   │       └── application.properties   # Configuración de conexión a MySQL
-│   └── test/                            # Pruebas unitarias y de integración
-├── build.gradle                         # Dependencias y configuración de Gradle
-├── settings.gradle                      # Configuración del proyecto Gradle
-└── README.md
+- `src/main/resources/schema.sql`: crea las tablas con `CREATE TABLE IF NOT EXISTS` (no borra datos). Spring lo ejecuta al arrancar.
+- `src/main/resources/data.sql`: catálogo (3 planes, 7 módulos), cupón AUTO10, admin y la cuenta de demostración con sus 3 pedidos. Solo inserta si faltan.
+- `database/autoflow.sql`: instalación manual para Workbench (`mysql -u root -p < database/autoflow.sql`).
+  Crea la base y las tablas que falten; **no** contiene `DROP DATABASE`. Haz respaldo antes de usarlo en una base con datos importantes.
+- `database/migracion-estado-simulado.sql`: solo para una base creada con la versión anterior
+  (ENUM `PAGADO`,`CANCELADO`); agrega el estado `SIMULADO`. Se ejecuta una vez.
+- Hibernate está en `ddl-auto=validate`: revisa que las entidades coincidan con las tablas, pero no las cambia.
+- Carritos: el de un cliente se liga a su `usuario_id`; el de un visitante, al `session_id` de su sesión.
+  Al iniciar sesión, el carrito de visitante se suma al de la cuenta. Todos los días a las 3:00 a. m.
+  se borran los carritos de visitante sin cambios en 30 días (`LimpiezaCarritosTask`).
+
+## Capas (`com.autoflow.javawokis`)
+
+| Paquete | Qué contiene |
+|---|---|
+| `controller` | Endpoints REST bajo `/api` |
+| `security` | `SecurityConfig` (reglas por ruta), `UsuarioPrincipal`, `UsuarioDetailsService`, `UsuarioActivoFilter`, respuestas 401/403 en JSON |
+| `dto` | Records de entrada (con validaciones) y salida; nunca se expone la entidad ni el hash |
+| `service` | Reglas de negocio: carrito, checkout, IVA, cupones, productos, usuarios |
+| `repository` | Interfaces Spring Data JPA |
+| `model` | Entidades JPA y enums |
+| `exception` | Excepciones propias y `GlobalExceptionHandler` |
+
+## Endpoints
+
+Acceso: **Público** sin sesión · **Cliente** con sesión · **Admin** con rol ADMIN.
+
+| Método y ruta | Qué hace | Acceso |
+|---|---|---|
+| `POST /api/auth/registro` | Crea un CLIENTE (409 si el correo existe) | Público |
+| `POST /api/auth/login` | Valida, crea la sesión, manda la cookie y junta el carrito de visitante | Público |
+| `POST /api/auth/logout` | Cierra la sesión (204) | Cliente |
+| `GET /api/auth/me` | Usuario de la sesión (401 si no hay) | Cliente |
+| `GET /api/productos?tipo=PLAN\|MODULO` | Catálogo activo | Público |
+| `GET /api/productos/{id}` | Un producto activo | Público |
+| `GET /api/carrito` | Carrito actual (de la cuenta o del visitante) | Público |
+| `POST /api/carrito/items` | Agrega `{productoId, cantidad}` (máximo 99 por producto) | Público |
+| `PUT /api/carrito/items/{productoId}` | Cambia la cantidad `{cantidad}` | Público |
+| `DELETE /api/carrito/items/{productoId}` | Quita un producto | Público |
+| `DELETE /api/carrito` | Vacía el carrito | Público |
+| `GET /api/cupones/{codigo}` | Porcentaje del cupón; 404 si no existe | Público |
+| `POST /api/pedidos` | Checkout con el carrito guardado; 400 si está vacío | Cliente |
+| `GET /api/pedidos/mios` | Historial del usuario | Cliente |
+| `POST /api/contacto` | Guarda un mensaje | Público |
+| `GET /api/admin/productos?buscar=&tipo=&activo=&page=0&size=10` | Lista paginada, incluye inactivos | Admin |
+| `GET /api/admin/productos/{id}` | Un producto (activo o no) | Admin |
+| `POST /api/admin/productos` · `PUT /api/admin/productos/{id}` | Crea o edita | Admin |
+| `DELETE /api/admin/productos/{id}` | Borra; 409 si tiene ventas | Admin |
+| `GET /api/admin/pedidos?page=0&size=20` | Todos los pedidos con detalle | Admin |
+| `GET /api/admin/pedidos/resumen` | Número de pedidos e importe total (sin cancelados) | Admin |
+| `GET /api/admin/mensajes?atendido=` | Mensajes de contacto | Admin |
+| `PATCH /api/admin/mensajes/{id}/atendido?valor=true` | Marca atendido o pendiente | Admin |
+| `GET /api/admin/usuarios?page=0&size=50` | Usuarios registrados | Admin |
+| `PATCH /api/admin/usuarios/{id}/activo?valor=false` | Activa o desactiva una cuenta (no la propia ni el último admin) | Admin |
+
+Cuerpo de `POST /api/pedidos`. Los productos y cantidades salen del carrito guardado en MySQL y los
+precios de la tabla `producto`; el navegador no manda productos ni precios:
+
+```json
+{
+  "facturacion": { "nombre": "María García", "email": "maria@ejemplo.com", "usoCfdi": "G03",
+                   "calle": null, "ciudad": "Monterrey", "codigoPostal": "64000" },
+  "metodoPago": "TARJETA",
+  "codigoCupon": "AUTO10"
+}
 ```
 
----
+Totales: subtotal − descuento = base; IVA 16 % sobre la base; total = base + IVA (igual que `carrito.js`).
+Los precios del catálogo son **antes de IVA**.
 
-## 🚀 Configuración e Instalación Local
+### Formato de error
 
-1. **Clonar el repositorio:**
-   ```bash
-   git clone https://github.com/Javawokis/Backend-AutoFlow.git
-   cd Backend-AutoFlow
-   ```
+```json
+{ "timestamp": "...", "status": 400, "error": "Bad Request",
+  "mensaje": "Hay campos con errores", "ruta": "/api/auth/registro",
+  "errores": { "telefono": "El teléfono debe tener 10 dígitos" } }
+```
 
-2. **Crear la base de datos en MySQL:**
-   Asegúrate de contar con tu servidor MySQL activo y crea la base de datos correspondiente del proyecto.
+Sin sesión en `/api/**` → 401; sin rol ADMIN → 403. Las páginas `/html/administracion-productos.html`
+y `/html/mis-pedidos.html` redirigen al login si no hay sesión (y regresan solas después de entrar).
 
-3. **Configurar `application.properties`:**
-   Edita `src/main/resources/application.properties` con tus datos locales:
-   ```properties
-   spring.application.name=Backend-AutoFlow
-   spring.datasource.url=jdbc:mysql://localhost:3306/autoflow_db?useSSL=false&serverTimezone=UTC
-   spring.datasource.username=tu_usuario
-   spring.datasource.password=tu_contraseña
-   spring.jpa.hibernate.ddl-auto=update
-   spring.jpa.show-sql=true
-   ```
+## Front conectado a la API
 
-4. **Ejecutar el servidor:**
-   Abre el proyecto en **IntelliJ IDEA**, espera a que Gradle sincronice las dependencias y ejecuta la clase principal (`BackendAutoFlowApplication.java`) o corre `./gradlew bootRun` desde la terminal.
-
----
-
-## 👥 Equipo — Javawokis
-
-<div align="center">
-
-| Foto | Participante | Rol | GitHub |
-| :---: | :--- | :--- | :--- |
-| <img src="[https://github.com/erickainfante16.png](https://github.com/erickainfante16.png)" width="56" style="border-radius: 50%;" alt="Ericka Infante"/> | **Patsy Ericka Infante Martínez** | Full-Stack Developer<br>*(Repositorio y Operaciones CRUD)* | [@erickainfante16](https://github.com/erickainfante16) |
-| <img src="https://github.com/cowboy-developer.png" width="56" style="border-radius: 50%;" alt="Kevin Aldaba"/> | **Kevin Enrique Aldaba Hernández** | Backend Developer<br>*(Operaciones CRUD y Lógica)* | [@cowboy-developer](https://github.com/cowboy-developer) |
-| <img src="https://github.com/marcovazpro-coder.png" width="56" style="border-radius: 50%;" alt="Marco Vázquez"/> | **Marco Vázquez** | Backend Developer<br>*(Spring Initializr y Estructura Base)* | [@marcovazpro-coder](https://github.com/marcovazpro-coder) |
-| <img src="[https://github.com/Ferch254.png](https://github.com/Ferch254.png)" width="56" style="border-radius: 50%;" alt="María Fernanda García"/> | **María Fernanda García** | Full-Stack Developer<br>*(Modelos y Entidades JPA)* | [@Ferch254](https://github.com/Ferch254) |
-| <img src="https://github.com/robleluna.png" width="56" style="border-radius: 50%;" alt="María del Roble Luna"/> | **María del Roble Luna** | Scrum Master<br>*(Facilitación Ágil y Config. BD)* | [@robleluna](https://github.com/robleluna) |
-| <img src="https://github.com/isaiColors.png" width="56" style="border-radius: 50%;" alt="Yhibran Isaí Coria"/> | **Yhibran Isaí Coria** | Frontend Lead<br>*(Integración y Arquitectura UI)* | [@isaiColors](https://github.com/isaiColors) |
-
-</div>
+- `js/api.js`: cliente `AutoFlowApi` (fetch con la cookie de sesión, errores, `obtenerSesion()` con `GET /api/auth/me`). Se carga antes que los demás JS.
+- `components.js`: carga header y footer, muestra Mi cuenta, Mis pedidos, Administración y Cerrar sesión según el rol, y el contador del carrito con `GET /api/carrito`.
+- `registro.js` → `POST /api/auth/registro` · `login.js` → `POST /api/auth/login`.
+- `products.js` → `GET /api/productos` y "Agregar al carrito" con `POST /api/carrito/items`.
+- `carrito.js` → carrito con `/api/carrito`, cupón con `GET /api/cupones/{codigo}` y pedido con `POST /api/pedidos`. Si no hay sesión, manda al login y regresa al carrito.
+- `mis-pedidos.js` → `GET /api/pedidos/mios`.
+- `admin.js` → panel con pestañas: productos, pedidos (con resumen), mensajes y usuarios.
+- `contacto.js` → `POST /api/contacto` · `nosotros.js` → animación de las tarjetas de misión y visión.
+- Páginas informativas: `privacidad.html` y `terminos.html` (textos preliminares, no legales).
+- Fotos del equipo en `assets/brand/team/`.

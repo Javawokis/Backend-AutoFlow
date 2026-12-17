@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: org.slf4j:jul-to-slf4j:2.0.20" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.slf4j" artifactId="jul-to-slf4j" version="2.0.20" baseVersion="2.0.20" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.slf4j/jul-to-slf4j/2.0.20/f227b76739ea6a0e014478659d72bdc455fd7fd2/jul-to-slf4j-2.0.20.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.slf4j/jul-to-slf4j/2.0.20/ad2e9ce7505a7c19ca5b5138ed8f5f552d9d80e5/jul-to-slf4j-2.0.20-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.slf4j/jul-to-slf4j/2.0.20/a92fc1b5c1ac190348cccd35f270fa8d00cdbcf/jul-to-slf4j-2.0.20-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

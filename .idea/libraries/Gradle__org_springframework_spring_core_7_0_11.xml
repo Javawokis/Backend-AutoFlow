@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: org.springframework:spring-core:7.0.11" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.springframework" artifactId="spring-core" version="7.0.11" baseVersion="7.0.11" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.springframework/spring-core/7.0.11/8c76df2ca8b9dbac7e7edbba7fbbeb35d8a68539/spring-core-7.0.11.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.springframework/spring-core/7.0.11/401b69bfcec2b11d695f346476b3e96d6d559105/spring-core-7.0.11-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.springframework/spring-core/7.0.11/9eff7ec76ee1c07c0e6c76a8aeb20aad4ae4e23e/spring-core-7.0.11-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>
