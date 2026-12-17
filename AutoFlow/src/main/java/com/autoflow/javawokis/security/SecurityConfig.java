@@ -1,5 +1,6 @@
 package com.autoflow.javawokis.security;
 
+import com.autoflow.javawokis.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,13 +15,15 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.context.SecurityContextHolderFilter;
 import org.springframework.security.web.context.SecurityContextRepository;
 
 /**
- * Seguridad con sesión y cookie JSESSIONID (D3).
- * - Login propio en AuthController (sin formLogin ni httpBasic).
+ * Seguridad con sesión y cookie JSESSIONID (D3). No se usan JWT ni tokens de acceso.
+ * - Login propio en AuthController (sin formLogin ni httpBasic); logout de Spring en /api/auth/logout.
  * - CSRF desactivado por decisión del equipo; la cookie usa SameSite=Lax.
- * - Front servido desde static: archivos públicos excepto la página de administración.
+ * - UsuarioActivoFilter cierra la sesión de una cuenta que el admin desactivó.
+ * - Front servido desde static: archivos públicos excepto administración y Mis pedidos.
  */
 @Configuration
 @EnableWebSecurity
@@ -28,6 +31,7 @@ import org.springframework.security.web.context.SecurityContextRepository;
 public class SecurityConfig {
 
     private final JsonSecurityErrorHandler errorHandler;
+    private final UsuarioRepository usuarioRepository;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -35,21 +39,30 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .formLogin(form -> form.disable())
                 .httpBasic(basic -> basic.disable())
-                .logout(logout -> logout.disable()) // el logout lo maneja AuthController
+                // Cierre de sesión: invalida la sesión, borra la cookie y responde 204 sin cuerpo.
+                .logout(logout -> logout
+                        .logoutUrl("/api/auth/logout")
+                        .invalidateHttpSession(true)
+                        .clearAuthentication(true)
+                        .deleteCookies("JSESSIONID")
+                        .logoutSuccessHandler((request, response, authentication) ->
+                                response.setStatus(204)))
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                         .sessionFixation(fixation -> fixation.changeSessionId()))
                 .securityContext(context -> context.securityContextRepository(securityContextRepository()))
+                .addFilterAfter(new UsuarioActivoFilter(usuarioRepository, errorHandler), SecurityContextHolderFilter.class)
                 .authorizeHttpRequests(auth -> auth
-                        // --- API pública ---
+                        // --- API pública: autenticación, catálogo, cupones, carrito de visitante y contacto ---
                         .requestMatchers(HttpMethod.POST, "/api/auth/registro", "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/productos", "/api/productos/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/cupones/**").permitAll()
+                        .requestMatchers("/api/carrito", "/api/carrito/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/contacto").permitAll()
                         // --- Solo administradores ---
-                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/html/administracion-productos.html").hasRole("ADMIN")
-                        // --- Resto de la API: requiere sesión (pedidos, me, logout) ---
+                        .requestMatchers("/api/admin/**", "/html/administracion-productos.html").hasRole("ADMIN")
+                        // --- Requieren sesión: historial, pedidos y datos del usuario ---
+                        .requestMatchers("/html/mis-pedidos.html", "/api/pedidos/**", "/api/auth/me").authenticated()
                         .requestMatchers("/api/**").authenticated()
                         // --- Archivos estáticos del front y página de error ---
                         .anyRequest().permitAll())
