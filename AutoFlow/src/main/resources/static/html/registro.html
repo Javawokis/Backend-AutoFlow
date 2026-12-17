@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta AutoFlow</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="../js/api.js"></script>
+    <script src="../js/components.js"></script>
+</head>
+
+<body>
+    <!--se inicia Navbar-->
+    <div data-include="../components/header.html"></div>
+
+    <!--Contenedor principal-->
+
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+                <!--Tarjeta del registro-->
+                <section class="card card-custom registro-card">
+                    <div class="card-body p-4 p-md-5">
+                        <!--Encabezado-->
+                        <header class="text-center mb-4">
+                            <p class="eyebrow">Registro de usuarios</p>
+                            <h1 class="titulo fs-2 fw-bold mb-3">Crea tu cuenta</h1>
+                            <p class="text-muted mb-0">Regístrate para empezar a hacer crecer tu negocio con Autoflow.</p>
+                        </header>
+
+                        <!--Inicio Formulario del Registro-->
+                        <!--id "formRegistro" se define como punto de enlace para las funciones en JS
+                        *Nota: required, type, pattern y minlength activan la validación nativa del navegador con Bootstrap-->
+                        <form id="formRegistro" action="#" method="post">
+                            <!--Campo:Nombre completo-->
+                            <div class="mb-3">
+                                <label for="nombreCompleto" class="form-label fw-semibold">Nombre completo</label>
+                                <input type="text" class="form-control" id="nombreCompleto" name="nombreCompleto"
+                                    placeholder="Ingresa tu nombre completo" autocomplete="name" required>
+                                    <!--El mensaje Error se mostrará cuando al input se asigné a la clase "is-invalid" en el JS-->
+                                <div class="invalid-feedback">Ingresa tu nombre completo.</div>
+                            </div>
+
+                            <!--Campo:Numero de telefono a 10 dígitos-->
+                            <div class="mb-3">
+                                <label for="telefono" class="form-label fw-semibold">Número de teléfono</label>
+                                <input type="tel" class="form-control" id="telefono" name="telefono"
+                                    placeholder="Ingresa tu número de telefono" autocomplete="tel"
+                                    inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
+                                    <!--El mensaje Error se mostrará cuando al input se asigné a la clase "is-invalid" en el JS-->
+                                <div class="invalid-feedback">Ingresa un teléfono de 10 dígitos.</div>
+                            </div>
+
+                            <!--Campo:Correo electrónico (que funciona como nombre de usuario)-->
+                            <div class="mb-3">
+                                <label for="email" class="form-label fw-semibold">Correo electrónico</label>
+                                <input type="email" class="form-control" id="email" name="email"
+                                    placeholder="tu@correo.com" autocomplete="email"
+                                    aria-describedby="ayudaEmail" required>
+                                    <!--Texto de ayuda que aparece debajo del email-->
+                                <div id="ayudaEmail" class="form-text">Este será tu nombre de usuario.</div>
+                                <div class="invalid-feedback">Ingresa un correo válido.</div>
+                            </div>
+
+                            <!-- Campo: Contraseña
+                                 Estructura: candado + input + botón de ojo dentro de un .input-group.
+                                 "has-validation" permite mostrar el mensaje de error dentro del grupo.
+                                 El botón #btnVerPassword no hace nada todavía:dar funcion en JS, se usará
+                                 para alternar el type del input entre "password" y "text". -->
+                            <div class="mb-3">
+                                <label for="password" class="form-label fw-semibold">Contraseña</label>
+                                <div class="input-group has-validation">
+                                    <span class="input-group-text bg-white">
+                                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                                    </span>
+                                    <input type="password" class="form-control" id="password" name="password"
+                                        placeholder="Crea tu contraseña" autocomplete="new-password"
+                                        minlength="8" required>
+                                    <button type="button" class="btn btn-ojo" id="btnVerPassword" aria-label="Mostrar u ocultar contraseña">
+                                        <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
+                                    </button>
+                                    <div class="invalid-feedback">Mínimo 8 caracteres, incluyendo una letra y un número.</div>
+                                </div>
+                            </div>
+
+                            <!-- Campo: Confirmar contraseña (misma estructura que el anterior) -->
+                            <div class="mb-4">
+                                <label for="confirmarPassword" class="form-label fw-semibold">Confirmar contraseña</label>
+                                <div class="input-group has-validation">
+                                    <span class="input-group-text bg-white">
+                                        <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                                    </span>
+                                    <input type="password" class="form-control" id="confirmarPassword"
+                                        name="confirmarPassword" placeholder="Vuelve a ingresar tu contraseña"
+                                        autocomplete="new-password" minlength="8" required>
+                                    <button type="button" class="btn btn-ojo" id="btnVerConfirmar"
+                                        aria-label="Mostrar u ocultar confirmación de contraseña">
+                                        <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
+                                    </button>
+                                    <div class="invalid-feedback">Las contraseñas no coinciden.</div>
+                                </div>
+                            </div>
+
+                            <!-- Botón principal: envía el formulario -->
+                            <button type="submit" class="btn btn-purple w-100">Crear cuenta <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
+                            </button>
+                            <!-- Mensaje de seguridad debajo del botón -->
+                            <p class="small text-muted text-center mt-3 mb-0">
+                                <i class="fa-solid fa-shield-halved text-success me-1" aria-hidden="true"></i>
+                                Tu información viaja de forma segura.
+                            </p>
+                        </form>
+
+                        <!--Se agrega enlace para Inicio de Sesión
+                        PD.Validar el href que use Eri para el login-->
+                        <hr class="my-4">
+                        <div class="text-center">
+                            <p class="text-muted mb-1">¿Ya tienes una cuenta?</p>
+                            <a href="login.html" class="link-af">Iniciar sesión</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!--Mensaje de soporte debajo de la tarjeta.-->
+                <p class="text-center text-muted small mt-4 mb-0">
+                    <i class="fa-solid fa-life-ring me-1" aria-hidden="true"></i>
+                    ¿Necesitas ayuda para registrarte? Contacta a soporte.
+                </p>
+
+            </div>
+        </div>
+        
+    </main>
+
+    <!--Footer-->
+    <div data-include="../components/footer.html"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/7eb6f35784.js" crossorigin="anonymous"></script>
+    <script src="../js/registro.js"></script>
+</body>
+</html>
