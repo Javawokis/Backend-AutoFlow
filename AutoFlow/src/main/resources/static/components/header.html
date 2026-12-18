@@ -1,0 +1,38 @@
+<header id="header">
+    <nav class="navbar navbar-expand-lg navbar-af sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="/" aria-label="AutoFlow, inicio">
+                <span class="brand-icon"><i class="bi bi-diagram-3-fill"></i></span>
+                <span class="brand-text">AutoFlow</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav mx-lg-auto gap-lg-1 my-3 my-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/html/productos.html">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/html/nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/html/contacto.html">Contacto</a></li>
+                </ul>
+
+                <div class="d-flex flex-column flex-lg-row gap-2 align-items-lg-center">
+                    <a id="nav-login-link" href="/html/login.html" class="btn-nav btn-login">Iniciar sesión</a>
+                    <a id="nav-register-link" href="/html/registro.html" class="btn-nav btn-login">Crear cuenta</a>
+                    <a id="nav-user-link" href="/html/productos.html" class="btn-nav btn-login d-none" aria-live="polite">Mi cuenta</a>
+                    <a id="nav-orders-link" href="/html/mis-pedidos.html" class="btn-nav btn-login d-none">Mis pedidos</a>
+                    <a id="nav-admin-link" href="/html/administracion-productos.html" class="btn-nav btn-login d-none">Administración</a>
+                    <button id="nav-logout-button" type="button" class="btn-nav btn-login d-none">Cerrar sesión</button>
+                    <a href="/html/carrito.html" class="btn-nav btn-carrito">
+                        <i class="bi bi-bag"></i>
+                        Carrito
+                        <span class="badge-carrito">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

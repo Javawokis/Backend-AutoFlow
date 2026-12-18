@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - AutoFlow</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="../js/api.js"></script>
+    <script src="../js/components.js"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+    <!-- Inicia Navbar -->
+    <div data-include="/components/header.html"></div>
+    <!-- Termina Navbar -->
+
+    <!-- Inicia Sección Productos -->
+    <main class="py-5">
+        <div class="container" style="max-width: 1140px;">
+          
+          <!-- Encabezado de la sección -->
+          <div class="row align-items-end mb-4">
+            <div class="col-lg-8">
+              <div class="badge-autoflow mb-3">
+                <i class="bi bi-grid"></i> SOLUCIONES A TU MEDIDA
+              </div>
+              <h1 class="fw-bold display-5 mb-3" style="letter-spacing: -0.03em; color: #111827;">
+                El siguiente paso de tu negocio empieza con el plan correcto.
+              </h1>
+              <p class="text-muted fs-6 mb-0">
+                Elige una solución completa o suma justo el módulo que necesitas. Tú decides cómo crecer.
+              </p>
+            </div>
+            
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+              <div class="fw-semibold small" style="color: var(--af-purple);">
+                <i class="bi bi-calendar-event me-1"></i> Facturación mensual
+              </div>
+              <div class="text-muted" style="font-size: 0.78rem;">
+                Precios en MXN · antes de IVA
+              </div>
+            </div>
+          </div>
+      
+          <!-- Barra de filtros y contador -->
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-2">
+            <div class="filter-pills" role="tablist">
+              <button class="filter-btn active" data-filter="all">
+                Todos <span class="count" id="count-all">—</span>
+              </button>
+              <button class="filter-btn" data-filter="plan">
+                Planes <span class="count" id="count-plan">—</span>
+              </button>
+              <button class="filter-btn" data-filter="modulo">
+                Módulos <span class="count" id="count-modulo">—</span>
+              </button>
+            </div>
+            <span class="text-muted small" id="solutions-count">Consultando catálogo…</span>
+          </div>
+      
+          <!-- Grid de Productos (Planes y Módulos) -->
+          <div class="row g-4" id="products-grid">
+            <div class="col-12 text-center text-muted py-5">Cargando catálogo desde la base de datos…</div>
+          </div>
+      
+          <!-- Banner CTA Contacto -->
+          <div class="cta-banner d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mt-5">
+            <div class="d-flex align-items-start align-items-md-center gap-3">
+              <div class="fs-4" style="color: var(--af-purple);">
+                <i class="bi bi-chat-square-text"></i>
+              </div>
+              <div>
+                <h4 class="h6 fw-bold mb-1">¿No sabes cuál elegir? Lo vemos contigo.</h4>
+                <p class="text-muted small mb-0">Cuéntanos cómo vendes y te orientamos sin compromiso.</p>
+              </div>
+            </div>
+            <div>
+              <a href="contacto.html" class="btn-cta-white">
+                Contactar al equipo <i class="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
+      
+          <!-- Nota aclaratoria inferior -->
+          <p class="text-center text-muted mt-4 mb-0" style="font-size: 0.78rem;">
+            Los módulos se contratan por separado. Cotizador, Catálogo y Envíos ya están incluidos en los planes Crecimiento y Pro.
+          </p>
+      
+        </div>
+      </main>
+
+    <!-- Fin Sección Productos -->
+
+    <!-- Los filtros (Todos, planes, módulos) están en js/products.js -->
+
+      
+
+      <!--Termina Sección Productos-->
+
+    <!-- Inicia Footer -->
+    <div data-include="/components/footer.html"></div>
+    <!-- Termina Footer -->
+
+    <!-- Scripts de Bootstrap  -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/7eb6f35784.js" crossorigin="anonymous"></script>
+    <script src="../js/products.js"></script>
+</body>
+</html>

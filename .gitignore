@@ -1,0 +1,9 @@
+
+# IDE y compilación
+.idea/
+*.iml
+bin/
+out/
+build/
+.gradle/
+bin/
