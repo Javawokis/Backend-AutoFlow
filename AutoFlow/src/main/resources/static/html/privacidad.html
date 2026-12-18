@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviso de privacidad - AutoFlow</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/styles.css" rel="stylesheet">
+    <script src="/js/api.js"></script>
+    <script src="/js/components.js"></script>
+    <!-- Iconos de Bootstrap (los usa el header) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <!-- Navbar -->
+    <div data-include="/components/header.html"></div>
+    <!-- Aviso de privacidad (texto preliminar) -->
+    <main class="container py-5 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <h1 class="h2 fw-bold mb-3">Aviso de privacidad</h1>
+                <div class="alert alert-warning">Documento preliminar del proyecto. Debe revisarse y completarse antes de utilizar AutoFlow para operaciones comerciales reales.</div>
+                <h2 class="h5 mt-4">Información recopilada</h2>
+                <p>En esta versión de demostración se pueden registrar datos de cuenta, contacto y facturación para mostrar el funcionamiento de la aplicación.</p>
+                <h2 class="h5 mt-4">Uso de la información</h2>
+                <p>Los datos de cuenta y los pedidos de demostración se almacenan en la base de datos del proyecto para permitir el acceso y consultar el historial asociado a cada usuario.</p>
+                <h2 class="h5 mt-4">Pagos</h2>
+                <p>AutoFlow no procesa pagos reales en esta versión. No se deben ingresar números de tarjeta, códigos de seguridad ni otros datos bancarios.</p>
+                <p class="small text-muted mt-4">Este texto no sustituye un aviso de privacidad legalmente revisado.</p>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <div data-include="/components/footer.html"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Iconos de FontAwesome -->
+    <script src="https://kit.fontawesome.com/7eb6f35784.js" crossorigin="anonymous"></script>
+</body>
+
+</html>
