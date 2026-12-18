@@ -8,7 +8,6 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @SpringBootApplication
 @EnableScheduling
 public class AutoFlowApplication {
-
     public static void main(String[] args) {
         SpringApplication.run(AutoFlowApplication.class, args);
     }
