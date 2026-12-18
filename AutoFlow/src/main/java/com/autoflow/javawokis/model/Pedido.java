@@ -69,7 +69,7 @@ public class Pedido {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     @Builder.Default
-    private EstadoPedido estado = EstadoPedido.PAGADO;
+    private EstadoPedido estado = EstadoPedido.SIMULADO;
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime fecha;
