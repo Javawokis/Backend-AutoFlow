@@ -2,9 +2,9 @@ package com.autoflow.javawokis.service;
 
 import com.autoflow.javawokis.dto.*;
 import com.autoflow.javawokis.exception.ConflictoException;
-import com.autoflow.javawokis.exception.RecursoNoEncontradoException;
 import com.autoflow.javawokis.exception.SolicitudInvalidaException;
 import com.autoflow.javawokis.model.*;
+import com.autoflow.javawokis.repository.CarritoRepository;
 import com.autoflow.javawokis.repository.PedidoRepository;
 import com.autoflow.javawokis.repository.ProductoRepository;
 import com.autoflow.javawokis.repository.UsuarioRepository;
@@ -15,11 +15,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
-/** Checkout con pago simulado (D6) y cálculo de totales en el backend (D2). El carrito vive en localStorage. */
+/**
+ * Checkout con pago simulado (D6) y cálculo de totales en el backend (D2).
+ * Los pedidos quedan con estado SIMULADO: son de demostración y no se cobra nada.
+ */
 @Service
 @RequiredArgsConstructor
 public class PedidoService {
@@ -30,21 +31,20 @@ public class PedidoService {
     private final PedidoRepository pedidoRepository;
     private final ProductoRepository productoRepository;
     private final UsuarioRepository usuarioRepository;
+    private final CarritoRepository carritoRepository;
+    private final CarritoService carritoService;
     private final CuponService cuponService;
 
     /**
-     * Recibe los productos del carrito (localStorage), toma los precios de la tabla producto,
-     * calcula totales y guarda el pedido con su detalle en una sola transacción.
+     * Toma los productos del carrito guardado en MySQL, vuelve a leer los precios de la tabla producto,
+     * calcula totales, guarda el pedido con su detalle y vacía el carrito, todo en una sola transacción.
      */
     @Transactional
     public PedidoResponse crear(Long usuarioId, PedidoRequest req) {
-        // Junta renglones repetidos del mismo producto.
-        Map<Long, Integer> cantidades = new LinkedHashMap<>();
-        for (PedidoItemRequest item : req.items()) {
-            cantidades.merge(item.productoId(), item.cantidad(), Integer::sum);
-        }
-        if (cantidades.values().stream().anyMatch(c -> c > 99)) {
-            throw new SolicitudInvalidaException("La cantidad máxima por producto es 99");
+        Carrito carrito = carritoService.obtenerParaUsuario(usuarioId);
+        if (carrito.getDetalles().isEmpty()) {
+            // 400: la petición no se puede atender así, no es que falte un recurso.
+            throw new SolicitudInvalidaException("Tu carrito está vacío");
         }
 
         Cupon cupon = null;
@@ -63,25 +63,20 @@ public class PedidoService {
                 .codigoPostal(f.codigoPostal())
                 .metodoPago(req.metodoPago())
                 .codigoCupon(cupon == null ? null : cupon.getCodigo())
-                .estado(EstadoPedido.PAGADO)
+                .estado(EstadoPedido.SIMULADO)
                 .build();
 
+        // El precio siempre sale de la BD, nunca del navegador; un producto desactivado detiene la compra (409).
         BigDecimal subtotal = BigDecimal.ZERO;
-        for (Map.Entry<Long, Integer> e : cantidades.entrySet()) {
-            Producto producto = productoRepository.findById(e.getKey())
-                    .orElseThrow(() -> new RecursoNoEncontradoException(
-                            "Un producto de tu carrito ya no existe; quítalo e intenta de nuevo"));
-            if (!producto.isActivo()) {
-                throw new ConflictoException("El producto \"" + producto.getNombre()
-                        + "\" ya no está disponible; quítalo del carrito");
-            }
-            int cantidad = e.getValue();
+        for (DetalleCarrito item : carrito.getDetalles()) {
+            Producto producto = productoRepository.findByIdAndActivoTrue(item.getProducto().getId())
+                    .orElseThrow(() -> new ConflictoException("Un producto del carrito ya no está disponible"));
             pedido.agregarDetalle(DetallePedido.builder()
                     .producto(producto)
-                    .cantidad(cantidad)
+                    .cantidad(item.getCantidad())
                     .precioUnitario(producto.getPrecio())
                     .build());
-            subtotal = subtotal.add(producto.getPrecio().multiply(BigDecimal.valueOf(cantidad)));
+            subtotal = subtotal.add(producto.getPrecio().multiply(BigDecimal.valueOf(item.getCantidad())));
         }
 
         Totales t = calcularTotales(subtotal, cupon == null ? null : cupon.getPorcentaje());
@@ -90,7 +85,12 @@ public class PedidoService {
         pedido.setIva(t.iva());
         pedido.setTotal(t.total());
 
-        return toResponse(pedidoRepository.save(pedido), true);
+        Pedido guardado = pedidoRepository.save(pedido);
+        // Con el pedido guardado, el carrito queda vacío.
+        carrito.getDetalles().clear();
+        carrito.actualizarFecha();
+        carritoRepository.save(carrito);
+        return toResponse(guardado, true);
     }
 
     @Transactional(readOnly = true)
@@ -103,7 +103,14 @@ public class PedidoService {
     @Transactional(readOnly = true)
     public PageResponse<PedidoResponse> listarTodos(int page, int size) {
         PageRequest pageable = PageRequest.of(Math.max(page, 0), Math.min(Math.max(size, 1), 50));
-        return PageResponse.from(pedidoRepository.findAllByOrderByFechaDesc(pageable), p -> toResponse(p, false));
+        return PageResponse.from(pedidoRepository.findAllByOrderByFechaDesc(pageable), p -> toResponse(p, true));
+    }
+
+    /** Total registrado para el panel de administración: todos los pedidos excepto los cancelados. */
+    @Transactional(readOnly = true)
+    public ResumenVentasResponse resumen() {
+        return new ResumenVentasResponse(pedidoRepository.countByEstadoNot(EstadoPedido.CANCELADO),
+                pedidoRepository.sumarTotalExcepto(EstadoPedido.CANCELADO));
     }
 
     /** Subtotal − descuento = base; IVA 16% sobre la base; total = base + IVA. Igual que el front. */
@@ -128,8 +135,7 @@ public class PedidoService {
                         d.getPrecioUnitario().multiply(BigDecimal.valueOf(d.getCantidad()))))
                 .toList()
                 : null;
-        String clienteEmail = conDetalles ? null : p.getUsuario().getEmail();
-        return new PedidoResponse(p.getId(), p.getFecha(), p.getEstado(), clienteEmail, p.getMetodoPago(),
+        return new PedidoResponse(p.getId(), p.getFecha(), p.getEstado(), p.getUsuario().getEmail(), p.getMetodoPago(),
                 p.getCodigoCupon(),
                 new PedidoResponse.FacturacionResponse(p.getFacturacionNombre(), p.getFacturacionEmail(),
                         p.getUsoCfdi(), p.getCalle(), p.getCiudad(), p.getCodigoPostal()),

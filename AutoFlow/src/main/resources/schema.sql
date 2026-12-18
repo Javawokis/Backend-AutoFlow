@@ -1,4 +1,4 @@
--- Esquema de Autoflow (7 tablas; el carrito vive en local stoage) Spring lo ejecuta al arrancar; usa IF NOT EXISTS
+-- Esquema de AutoFlow (9 tablas; el carrito vive en MySQL). Spring lo ejecuta al arrancar; usa IF NOT EXISTS
 -- para no borrar datos. Para empezar desde cero, ejecuta database/autoflow.sql en Workbench.
 
 CREATE TABLE IF NOT EXISTS usuario (
@@ -80,4 +80,25 @@ CREATE TABLE IF NOT EXISTS mensaje_contacto (
     mensaje          VARCHAR(1000) NOT NULL,
     atendido         BOOLEAN       NOT NULL DEFAULT FALSE,
     fecha            DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Carritos persistidos: usuario_id para clientes autenticados o session_id para visitantes.
+CREATE TABLE IF NOT EXISTS carrito (
+    id                  BIGINT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id          BIGINT NULL UNIQUE,
+    session_id          VARCHAR(100) NULL UNIQUE,
+    fecha_actualizacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    -- Sin CHECK de "un solo dueño": MySQL no permite un CHECK sobre una columna con ON DELETE CASCADE
+    -- (error 3823). La regla la cumple CarritoService.
+    CONSTRAINT fk_carrito_usuario FOREIGN KEY (usuario_id) REFERENCES usuario(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS detalle_carrito (
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+    carrito_id  BIGINT NOT NULL,
+    producto_id BIGINT NOT NULL,
+    cantidad    INT NOT NULL DEFAULT 1 CHECK (cantidad BETWEEN 1 AND 99),
+    CONSTRAINT uq_detalle_carrito UNIQUE (carrito_id, producto_id),
+    CONSTRAINT fk_detalle_carrito_carrito FOREIGN KEY (carrito_id) REFERENCES carrito(id) ON DELETE CASCADE,
+    CONSTRAINT fk_detalle_carrito_producto FOREIGN KEY (producto_id) REFERENCES producto(id) ON DELETE CASCADE
 );

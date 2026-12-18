@@ -1,3 +1,8 @@
+# Saltos de línea: todo el texto se guarda en Git con LF (Unix), sin importar el sistema de cada integrante.
+# Así Git no marca archivos completos como cambiados cuando alguien edita en Windows.
+* text=auto eol=lf
 *.bat text eol=crlf
 gradlew text eol=lf
 *.jar binary
+*.png binary
+*.jpg binary

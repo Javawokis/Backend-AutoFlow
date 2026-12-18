@@ -1,21 +1,24 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     const formulario = document.getElementById("login-form");
     const campoCorreo = document.getElementById("login-email");
     const campoPassword = document.getElementById("login-password");
-    const checkRecordarme = document.getElementById("remember-me");
     const contenedorAlertas = document.getElementById("login-alert-container");
     const botonMostrarPassword = document.getElementById("toggle-password");
     const iconoPassword = document.getElementById("toggle-password-icon");
-
     if (!formulario) return;
 
-    // Solo "Recordarme" se queda en el navegador; la sesión vive en el servidor.
-    const CLAVE_RECORDAR = "autoflowCorreoRecordado";
+    const destinoUsuario = usuario => usuario.rol === "ADMIN"
+        ? "/html/administracion-productos.html"
+        : "/html/mis-pedidos.html";
 
-    const correoRecordado = localStorage.getItem(CLAVE_RECORDAR);
-    if (correoRecordado && campoCorreo) {
-        campoCorreo.value = correoRecordado;
-        if (checkRecordarme) checkRecordarme.checked = true;
+    try {
+        const sesionExistente = await AutoFlowApi.obtenerSesion();
+        if (sesionExistente) {
+            window.location.replace(destinoUsuario(sesionExistente));
+            return;
+        }
+    } catch (error) {
+        console.error("No se pudo comprobar la sesión activa:", error);
     }
 
     const mostrarAlerta = (mensaje, tipo = "danger") => {
@@ -23,31 +26,19 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="alert alert-${tipo} alert-dismissible fade show" role="alert">
                 ${mensaje}
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-            </div>
-        `;
+            </div>`;
     };
+    const limpiarAlerta = () => { contenedorAlertas.innerHTML = ""; };
 
     if (new URLSearchParams(location.search).get("volver") === "carrito") {
-        setTimeout(() => mostrarAlerta("Inicia sesión para confirmar tu compra.", "info"), 0);
+        mostrarAlerta("Inicia sesión para confirmar tu pedido de demostración.", "info");
     }
 
-    const limpiarAlerta = () => {
-        contenedorAlertas.innerHTML = "";
-    };
-
-    const validarCampo = (campo) => {
+    const validarCampo = campo => {
         const valor = campo.value.trim();
-        let valido = false;
-
-        if (campo === campoCorreo) {
-            valido = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor);
-        } else if (campo === campoPassword) {
-            valido =
-                valor.length >= 8 &&
-                /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(valor) &&
-                /[0-9]/.test(valor);
-        }
-
+        const valido = campo === campoCorreo
+            ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor)
+            : campo.value.length >= 8 && /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(campo.value) && /[0-9]/.test(campo.value);
         campo.classList.toggle("is-invalid", !valido);
         campo.classList.toggle("is-valid", valido);
         return valido;
@@ -55,62 +46,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
     campoCorreo.addEventListener("blur", () => validarCampo(campoCorreo));
     campoPassword.addEventListener("blur", () => validarCampo(campoPassword));
+    [campoCorreo, campoPassword].forEach(campo => campo.addEventListener("input", () => {
+        if (campo.classList.contains("is-invalid")) validarCampo(campo);
+        limpiarAlerta();
+    }));
 
-    [campoCorreo, campoPassword].forEach((campo) => {
-        campo.addEventListener("input", () => {
-            if (campo.classList.contains("is-invalid")) {
-                validarCampo(campo);
-            }
-            limpiarAlerta();
-        });
-    });
-
-    formulario.addEventListener("submit", async (evento) => {
+    formulario.addEventListener("submit", async evento => {
         evento.preventDefault();
         limpiarAlerta();
-
-        const correo = String(campoCorreo?.value ?? "").trim().toLowerCase();
-        const password = String(campoPassword?.value ?? "");
-
-        const correoValido = validarCampo(campoCorreo);
-        const passwordValido = validarCampo(campoPassword);
-
-        if (!correo || !password) {
-            mostrarAlerta("Completa el correo electrónico y la contraseña.");
-            return;
-        }
-
-        if (!correoValido || !passwordValido) {
-            mostrarAlerta("Revisa el formato del correo y los requisitos de la contraseña.");
+        const correo = campoCorreo.value.trim().toLowerCase();
+        const password = campoPassword.value;
+        if (!validarCampo(campoCorreo) || !validarCampo(campoPassword)) {
+            mostrarAlerta("Revisa el formato del correo y la contraseña.");
             return;
         }
 
         const botonEnviar = formulario.querySelector('button[type="submit"]');
-        if (botonEnviar) botonEnviar.disabled = true;
-
+        botonEnviar.disabled = true;
         try {
-            // POST /api/auth/login crea la sesión y el servidor manda la cookie JSESSIONID
             const usuario = await AutoFlowApi.post("/api/auth/login", { email: correo, password });
-
-            if (checkRecordarme && checkRecordarme.checked) {
-                localStorage.setItem(CLAVE_RECORDAR, correo);
-            } else {
-                localStorage.removeItem(CLAVE_RECORDAR);
-            }
-
+            AutoFlowApi.invalidarSesionLocal();
             mostrarAlerta("Inicio de sesión correcto. Redirigiendo...", "success");
-
-            // Si venía del checkout, regresa al carrito
             const volver = new URLSearchParams(location.search).get("volver");
-            setTimeout(() => {
-                if (volver === "carrito") {
-                    window.location.href = "carrito.html";
-                } else {
-                    window.location.href = usuario.rol === "ADMIN"
-                        ? "administracion-productos.html"
-                        : "productos.html";
-                }
-            }, 800);
+            const destino = volver === "carrito" ? "/html/carrito.html"
+                : volver === "pedidos" ? "/html/mis-pedidos.html"
+                    : volver === "admin" && usuario.rol === "ADMIN" ? "/html/administracion-productos.html"
+                        : destinoUsuario(usuario);
+            setTimeout(() => window.location.replace(destino), 350);
         } catch (error) {
             if (error.status === 401) {
                 campoCorreo.classList.add("is-invalid");
@@ -120,9 +82,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 mostrarAlerta("Tu cuenta está desactivada. Contacta a soporte.");
             } else {
                 console.error("Error al iniciar sesión:", error);
-                mostrarAlerta(error.message || "No se pudo iniciar sesión. Intenta de nuevo.");
+                mostrarAlerta(AutoFlowApi.escapar(error.message || "No se pudo iniciar sesión. Intenta de nuevo."));
             }
-            if (botonEnviar) botonEnviar.disabled = false;
+            botonEnviar.disabled = false;
         }
     });
 
@@ -130,11 +92,8 @@ document.addEventListener("DOMContentLoaded", () => {
         botonMostrarPassword.addEventListener("click", () => {
             const mostrar = campoPassword.type === "password";
             campoPassword.type = mostrar ? "text" : "password";
-
-            if (iconoPassword) {
-                iconoPassword.classList.toggle("fa-eye", mostrar);
-                iconoPassword.classList.toggle("fa-eye-slash", !mostrar);
-            }
+            iconoPassword?.classList.toggle("fa-eye", mostrar);
+            iconoPassword?.classList.toggle("fa-eye-slash", !mostrar);
         });
     }
 });

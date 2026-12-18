@@ -19,7 +19,7 @@ public class PedidoController {
 
     private final PedidoService pedidoService;
 
-    /** Checkout: recibe los productos del carrito (localStorage) y guarda el pedido. */
+    /** Checkout: toma los productos del carrito persistido en MySQL y guarda el pedido simulado. */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public PedidoResponse crear(@AuthenticationPrincipal UsuarioPrincipal usuario,
@@ -27,6 +27,7 @@ public class PedidoController {
         return pedidoService.crear(usuario.getId(), req);
     }
 
+    /** Historial del cliente con sesión, del más reciente al más antiguo (página Mis pedidos). */
     @GetMapping("/mios")
     public List<PedidoResponse> mios(@AuthenticationPrincipal UsuarioPrincipal usuario) {
         return pedidoService.listarDelUsuario(usuario.getId());

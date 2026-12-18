@@ -1,4 +1,14 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+    try {
+        const sesion = await AutoFlowApi.obtenerSesion();
+        if (sesion) {
+            window.location.replace(sesion.rol === "ADMIN" ? "/html/administracion-productos.html" : "/html/mis-pedidos.html");
+            return;
+        }
+    } catch (error) {
+        console.error("No se pudo comprobar la sesión activa:", error);
+    }
+
     const form = document.getElementById("formRegistro");
     if (!form) return;
 
@@ -119,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             await AutoFlowApi.post("/api/auth/registro", datos);
             alert("¡Cuenta creada con éxito! Ahora puedes iniciar sesión.");
-            window.location.href = "login.html";
+            window.location.href = "/html/login.html";
         } catch (error) {
             if (error.status === 409) {
                 marcarError(inputEmail, "Este correo electrónico ya está registrado.");
